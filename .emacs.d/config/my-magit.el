@@ -1,9 +1,3 @@
-(use-package keychain-environment
-  :config
-  (keychain-refresh-environment)
-  ;; Optional: Periodically refresh the environment if Emacs runs for a long time
-  (run-with-timer 300 300 'keychain-refresh-environment))
-
 (use-package magit
   :bind (("C-c g" . magit-status)) ; Keybinding for magit-status.
 
