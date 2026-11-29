@@ -1,5 +1,10 @@
 ;;; .emacs
 
+;; Custom writes here instead of appending to this file. Set before
+;; package-install, which saves package-selected-packages through Custom.
+(setq custom-file (expand-file-name "custom.el" user-emacs-directory))
+(load custom-file 'noerror)
+
 (require 'package)
 (add-to-list 'package-archives '("melpa" . "https://melpa.org/packages/") t)
 (package-initialize)
