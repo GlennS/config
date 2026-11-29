@@ -18,6 +18,10 @@ source $HOME/.profile
 export VISUAL="emacsclient"
 export EDITOR="emacsclient"
 
+if [[ -z $SSH_AUTH_SOCK ]]; then
+    eval `keychain --eval --agents ssh`
+fi
+
 if [ -e /home/glenn/.nix-profile/etc/profile.d/nix.sh ]; then
     . /home/glenn/.nix-profile/etc/profile.d/nix.sh;
 fi # added by Nix installer
