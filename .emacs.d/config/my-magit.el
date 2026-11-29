@@ -1,8 +1,13 @@
-(use-package keychain-environment
-  :config
-  (keychain-refresh-environment)
-  ;; Optional: Periodically refresh the environment if Emacs runs for a long time
-  (run-with-timer 300 300 'keychain-refresh-environment))
+;; Under Sway, gcr-ssh-agent already provides SSH_AUTH_SOCK. keychain would
+;; replace it with a second agent that has none of the keys. This is a `when'
+;; rather than `:if' because use-package installs the package before checking
+;; `:if', and there's no reason to install it here.
+(when (null (getenv "SSH_AUTH_SOCK"))
+  (use-package keychain-environment
+    :config
+    (keychain-refresh-environment)
+    ;; Optional: Periodically refresh the environment if Emacs runs for a long time
+    (run-with-timer 300 300 'keychain-refresh-environment)))
 
 (use-package magit
   :bind (("C-c g" . magit-status)) ; Keybinding for magit-status.
