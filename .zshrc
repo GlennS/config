@@ -113,3 +113,6 @@ if [[ -f ~/.zshrc-kraken ]]; then
 fi
 
 eval "$(starship init zsh)"
+
+# Added by the Hunk installer (https://hunk.dev)
+export PATH='/home/glenn/.hunk/bin':"$PATH"
