@@ -1,0 +1,18 @@
+{
+  "env": {
+    "GIT_DIR": "/home/glenn/config.git",
+    "GIT_WORK_TREE": "/home/glenn"
+  },
+  "permissions": {
+    "allow": [
+      "Edit(~/.zshrc)",
+      "Edit(~/.zshrc-kraken)",
+      "Edit(~/.profile)",
+      "Edit(~/.gitconfig*)",
+      "Edit(~/.zsh/**)",
+      "Edit(~/.config/**)",
+      "Edit(~/.emacs.d/config/**)",
+      "Edit(~/.emacs.d/init.el)"
+    ]
+  }
+}
