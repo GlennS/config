@@ -13,8 +13,6 @@ if [[ $TERM == "dumb" ]]; then
     return
 fi
 
-source $HOME/.profile
-
 export VISUAL="emacsclient"
 export EDITOR="emacsclient"
 
