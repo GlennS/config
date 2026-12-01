@@ -1,0 +1,36 @@
+#!/bin/bash
+# Run `kraken ai-harness setup-claude-code`, then restore the apiKeyHelper
+# setting, which that command removes from ~/.claude/settings.json.
+
+set -euo pipefail
+
+SETTINGS="$HOME/.claude/settings.json"
+HELPER="~/.local/bin/cached-op-read"
+
+kraken ai-harness setup-claude-code "$@"
+
+if [[ ! -f "$SETTINGS" ]]; then
+    echo "kraken-setup-claude-code: $SETTINGS does not exist." >&2
+    exit 1
+fi
+
+current=$(jq -r '.apiKeyHelper // empty' "$SETTINGS")
+
+if [[ "$current" == "$HELPER" ]]; then
+    echo "kraken-setup-claude-code: apiKeyHelper is already set."
+    exit 0
+fi
+
+if [[ -n "$current" ]]; then
+    echo "kraken-setup-claude-code: apiKeyHelper is '$current'; replacing it." >&2
+fi
+
+tmp=$(mktemp "${SETTINGS}.XXXXXX")
+trap 'rm -f "$tmp"' EXIT
+
+jq --arg helper "$HELPER" '.apiKeyHelper = $helper' "$SETTINGS" > "$tmp"
+chmod --reference="$SETTINGS" "$tmp"
+mv "$tmp" "$SETTINGS"
+trap - EXIT
+
+echo "kraken-setup-claude-code: restored apiKeyHelper to $HELPER"
